@@ -3,19 +3,26 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { Person } from './person/person';
+import { PersonList } from './person-list/person-list';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { Home } from './home/home';
 
 @NgModule({
-  declarations: [
-    App
-  ],
+  declarations: [App, Person, PersonList, Home],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    RouterModule.forRoot([
+      {path: '', component: Home},
+      { path: 'add', component: Person },
+      { path: 'list', component: PersonList },
+    ]),
+    AppRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay()),
-  ],
-  bootstrap: [App]
+  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(withEventReplay())],
+  bootstrap: [App],
 })
-export class AppModule { }
+export class AppModule {}
