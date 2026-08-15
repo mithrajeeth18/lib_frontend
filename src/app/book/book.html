@@ -1,0 +1,28 @@
+<div class="container mt-5" style="max-width: 450px;">
+    <h2 class="mb-4 text-center">Add Book</h2>
+    <form [formGroup]="book" (ngSubmit)="onSubmit()" class="p-4 shadow-sm rounded bg-white">
+        <div class="mb-3">
+            <label class="form-label">Id</label>
+            <input type="text" name="id" formControlName="id" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" formControlName="name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Author</label>
+            <input type="text" name="author" formControlName="author" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" name="description" formControlName="description" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Add Book</button>
+    </form>
+    <a routerLink="/" class="btn btn-link mt-2">← Back to Home</a>
+</div>
+<router-outlet></router-outlet>
