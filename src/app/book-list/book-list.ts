@@ -11,12 +11,8 @@ import { Router } from '@angular/router';
 })
 export class BookList implements OnInit {
   books: BookModel[] = [];
-  loading: boolean = false;
   errorMessage: string = '';
-
-  // Single book view modal state
   selectedBook: BookModel | null = null;
-  loadingSingleBook: boolean = false;
 
   constructor(private bookService: BookService, private router: Router) {}
 
@@ -25,51 +21,33 @@ export class BookList implements OnInit {
   }
 
   loadBooks(): void {
-    this.loading = true;
     this.errorMessage = '';
     this.bookService.getAllBooks().subscribe(
       (data) => {
         this.books = data || [];
-        this.loading = false;
       },
       (error) => {
         console.error('error loading books', error);
         this.errorMessage = 'Could not load books from server.';
-        this.loading = false;
       }
     );
   }
 
-  // GET /book?id={id} - View single book
-  viewBook(id?: number): void {
-    if (id === undefined) return;
-    this.loadingSingleBook = true;
-    this.selectedBook = null;
-    this.bookService.getBookById(id).subscribe(
-      (book) => {
-        this.selectedBook = book;
-        this.loadingSingleBook = false;
-      },
-      (error) => {
-        console.error('Error loading book:', error);
-        alert('Could not fetch book details.');
-        this.loadingSingleBook = false;
-      }
-    );
+  // Pass entire book object from table directly without backend API call
+  viewBook(book: BookModel): void {
+    this.selectedBook = book;
   }
 
   closeSingleBook(): void {
     this.selectedBook = null;
   }
 
-  // Navigate to edit page
   editBook(id?: number): void {
     if (id !== undefined) {
       this.router.navigate(['/edit', id]);
     }
   }
 
-  // DELETE /book/delete/{id}
   deleteBook(id?: number): void {
     if (id === undefined) return;
     if (confirm('Are you sure you want to delete this book?')) {

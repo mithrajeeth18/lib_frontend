@@ -5,35 +5,23 @@
   </div>
   <div class="mt-3 mt-sm-0">
     <a routerLink="/add" class="btn btn-primary btn-sm px-3">
-      <i class="bi bi-plus-lg me-1"></i> Add New Book
+      + Add New Book
     </a>
   </div>
 </div>
 
-<!-- Loading Spinner -->
-@if (loading) {
-  <div class="text-center py-5">
-    <div class="spinner-border text-primary" role="status" style="width: 2.5rem; height: 2.5rem;">
-      <span class="visually-hidden">Loading...</span>
-    </div>
-    <p class="text-muted small mt-2">Retrieving catalog from backend (port 5000)...</p>
-  </div>
-}
-
 <!-- Error Message Alert -->
-@if (errorMessage && !loading) {
+@if (errorMessage) {
   <div class="alert alert-warning d-flex justify-content-between align-items-center shadow-sm">
     <div>
-      <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorMessage }}
+      {{ errorMessage }}
     </div>
-    <button class="btn btn-sm btn-outline-dark" (click)="loadBooks()">
-      <i class="bi bi-arrow-clockwise me-1"></i> Retry
-    </button>
+    <button class="btn btn-sm btn-outline-dark" (click)="loadBooks()">Retry</button>
   </div>
 }
 
 <!-- Book Table -->
-@if (!loading && books.length > 0) {
+@if (books.length > 0) {
   <div class="card shadow-sm border-0 bg-white">
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
@@ -55,7 +43,7 @@
               <td class="text-muted small text-truncate" style="max-width: 280px;">{{ book.description }}</td>
               <td class="text-end pe-3">
                 <div class="btn-group btn-group-sm" role="group">
-                  <button class="btn btn-outline-info" (click)="viewBook(book.id)" title="View Details">
+                  <button class="btn btn-outline-info" (click)="viewBook(book)" title="View Details">
                     View
                   </button>
                   <button class="btn btn-outline-primary" (click)="editBook(book.id)" title="Edit Record">
@@ -75,9 +63,8 @@
 }
 
 <!-- Empty State -->
-@if (!loading && books.length === 0 && !errorMessage) {
+@if (books.length === 0 && !errorMessage) {
   <div class="card shadow-sm border-0 text-center py-5 px-4 bg-white">
-    <div class="text-muted fs-1 mb-2"><i class="bi bi-journal-x"></i></div>
     <h5 class="fw-bold mb-1">No Books Found</h5>
     <p class="text-muted small mb-3">Your library collection is currently empty.</p>
     <div>
@@ -94,44 +81,34 @@
 </div>
 
 <!-- SINGLE BOOK DETAIL MODAL -->
-@if (selectedBook || loadingSingleBook) {
+@if (selectedBook) {
   <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content shadow border-0">
         
         <div class="modal-header bg-dark text-white">
-          <h5 class="modal-title fw-bold">
-            {{ loadingSingleBook ? 'Loading Book...' : selectedBook?.name }}
-          </h5>
+          <h5 class="modal-title fw-bold">{{ selectedBook.name }}</h5>
           <button type="button" class="btn-close btn-close-white" (click)="closeSingleBook()"></button>
         </div>
 
         <div class="modal-body p-4">
-          @if (loadingSingleBook) {
-            <div class="text-center py-3">
-              <div class="spinner-border text-primary" role="status"></div>
-            </div>
-          } @else if (selectedBook) {
-            <div class="mb-2">
-              <span class="badge bg-secondary">Book ID #{{ selectedBook.id }}</span>
-            </div>
-            <h5 class="fw-bold text-dark mb-1">{{ selectedBook.name }}</h5>
-            <p class="text-muted small mb-3">By <strong>{{ selectedBook.author }}</strong></p>
+          <div class="mb-2">
+            <span class="badge bg-secondary">Book ID #{{ selectedBook.id }}</span>
+          </div>
+          <h5 class="fw-bold text-dark mb-1">{{ selectedBook.name }}</h5>
+          <p class="text-muted small mb-3">By <strong>{{ selectedBook.author }}</strong></p>
 
-            <label class="fw-bold small text-secondary">Description:</label>
-            <div class="p-3 bg-light rounded border text-dark mt-1 small" style="white-space: pre-wrap; line-height: 1.6;">
-              {{ selectedBook.description }}
-            </div>
-          }
+          <label class="fw-bold small text-secondary">Description:</label>
+          <div class="p-3 bg-light rounded border text-dark mt-1 small" style="white-space: pre-wrap; line-height: 1.6;">
+            {{ selectedBook.description }}
+          </div>
         </div>
 
         <div class="modal-footer bg-light">
           <button type="button" class="btn btn-secondary btn-sm" (click)="closeSingleBook()">Close</button>
-          @if (selectedBook) {
-            <button type="button" class="btn btn-primary btn-sm" (click)="editBook(selectedBook.id); closeSingleBook()">
-              Edit Book
-            </button>
-          }
+          <button type="button" class="btn btn-primary btn-sm" (click)="editBook(selectedBook.id); closeSingleBook()">
+            Edit Book
+          </button>
         </div>
 
       </div>

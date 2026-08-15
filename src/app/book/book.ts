@@ -14,8 +14,6 @@ export class Book implements OnInit {
   bookForm!: FormGroup;
   isEditMode: boolean = false;
   bookId: number | null = null;
-  loading: boolean = false;
-  submitting: boolean = false;
   message: string = '';
   isError: boolean = false;
 
@@ -52,10 +50,8 @@ export class Book implements OnInit {
   }
 
   loadBook(id: number): void {
-    this.loading = true;
     this.bookService.getBookById(id).subscribe(
       (data) => {
-        this.loading = false;
         if (data) {
           this.bookForm.patchValue({
             id: data.id,
@@ -66,7 +62,6 @@ export class Book implements OnInit {
         }
       },
       (error) => {
-        this.loading = false;
         this.isError = true;
         this.message = 'Error loading book details.';
         console.error(error);
@@ -79,7 +74,6 @@ export class Book implements OnInit {
       return;
     }
 
-    this.submitting = true;
     this.message = '';
     this.isError = false;
 
@@ -88,12 +82,10 @@ export class Book implements OnInit {
     if (this.isEditMode && this.bookId) {
       this.bookService.updateBook(this.bookId, bookData).subscribe(
         (response) => {
-          this.submitting = false;
           this.message = 'Book updated successfully!';
-          setTimeout(() => this.router.navigate(['/list']), 1000);
+          this.router.navigate(['/list']);
         },
         (error) => {
-          this.submitting = false;
           this.isError = true;
           this.message = 'Failed to update book.';
           console.error(error);
@@ -102,13 +94,11 @@ export class Book implements OnInit {
     } else {
       this.bookService.addBook(bookData).subscribe(
         (response) => {
-          this.submitting = false;
           this.message = 'Book added successfully!';
           this.bookForm.reset();
-          setTimeout(() => this.router.navigate(['/list']), 1000);
+          this.router.navigate(['/list']);
         },
         (error) => {
-          this.submitting = false;
           this.isError = true;
           this.message = 'Failed to add book.';
           console.error(error);
