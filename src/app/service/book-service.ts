@@ -7,8 +7,7 @@ import { BookModel } from '../model/book-model';
   providedIn: 'root',
 })
 export class BookService {
-  // Default Spring Boot backend API URL. Change port if backend runs on a different port (e.g. 5003 or 8080)
-  private apiUrl = 'http://localhost:8080/book';
+  private apiUrl = 'http://localhost:5000/book';
 
   constructor(private http: HttpClient) {}
 
@@ -28,7 +27,7 @@ export class BookService {
     return this.http.post<BookModel>(`${this.apiUrl}/update/${id}`, book);
   }
 
-  deleteBook(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/delete/${id}`);
+  deleteBook(id: number): Observable<BookModel> {
+    return this.http.delete<BookModel>(`${this.apiUrl}/delete/${id}`);
   }
 }

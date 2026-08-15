@@ -17,6 +17,7 @@ import { Home } from './home/home';
     RouterModule.forRoot([
       { path: '', component: Home },
       { path: 'add', component: Book },
+      { path: 'edit/:id', component: Book },
       { path: 'list', component: BookList },
     ]),
     AppRoutingModule,

@@ -1,28 +1,90 @@
-<div class="container mt-5" style="max-width: 450px;">
-    <h2 class="mb-4 text-center">Add Book</h2>
-    <form [formGroup]="book" (ngSubmit)="onSubmit()" class="p-4 shadow-sm rounded bg-white">
-        <div class="mb-3">
-            <label class="form-label">Id</label>
-            <input type="text" name="id" formControlName="id" class="form-control" />
-        </div>
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
 
-        <div class="mb-3">
-            <label class="form-label">Name</label>
-            <input type="text" name="name" formControlName="name" class="form-control" />
-        </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="fw-bold mb-0 text-dark">{{ isEditMode ? 'Edit Book Details' : 'Add New Book' }}</h3>
+      <a routerLink="/list" class="btn btn-outline-secondary btn-sm">
+        &larr; Back to Catalog
+      </a>
+    </div>
 
-        <div class="mb-3">
-            <label class="form-label">Author</label>
-            <input type="text" name="author" formControlName="author" class="form-control" />
-        </div>
+    <div class="card shadow-sm border-0 bg-white">
+      <div class="card-body p-4">
 
-        <div class="mb-3">
-            <label class="form-label">Description</label>
-            <input type="text" name="description" formControlName="description" class="form-control" />
-        </div>
+        @if (loading) {
+          <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted small mt-2">Fetching book details...</p>
+          </div>
+        } @else {
+          
+          @if (message) {
+            <div class="alert py-2 text-center" [class.alert-success]="!isError" [class.alert-danger]="isError" role="alert">
+              {{ message }}
+            </div>
+          }
 
-        <button type="submit" class="btn btn-primary w-100">Add Book</button>
-    </form>
-    <a routerLink="/" class="btn btn-link mt-2">← Back to Home</a>
+          <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-secondary">Book ID (Optional)</label>
+              <input 
+                type="number" 
+                formControlName="id" 
+                class="form-control" 
+                placeholder="e.g. 101" 
+                [readOnly]="isEditMode" 
+              />
+              <small class="text-muted">Primary key ID for the record.</small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-secondary">Book Title / Name *</label>
+              <input 
+                type="text" 
+                formControlName="name" 
+                class="form-control" 
+                placeholder="Enter book title" 
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-secondary">Author *</label>
+              <input 
+                type="text" 
+                formControlName="author" 
+                class="form-control" 
+                placeholder="Enter author full name" 
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-secondary">Description / Summary *</label>
+              <textarea 
+                formControlName="description" 
+                class="form-control" 
+                rows="3" 
+                placeholder="Enter brief description"
+              ></textarea>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <a routerLink="/list" class="btn btn-light border px-4">Cancel</a>
+              <button type="submit" class="btn btn-primary px-4" [disabled]="submitting">
+                @if (submitting) {
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                }
+                {{ isEditMode ? 'Save Changes' : 'Catalog Book' }}
+              </button>
+            </div>
+
+          </form>
+        }
+
+      </div>
+    </div>
+
+  </div>
 </div>
-<router-outlet></router-outlet>

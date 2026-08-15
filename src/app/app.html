@@ -1,1 +1,27 @@
-<router-outlet></router-outlet>
+<!-- Header Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/">
+      <i class="bi bi-book-half text-primary"></i> Library System
+    </a>
+
+    <div class="navbar-nav ms-auto d-flex flex-row gap-2">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link px-3">
+        Home
+      </a>
+      <a routerLink="/list" routerLinkActive="active" class="nav-link px-3">
+        Book Catalog
+      </a>
+      <a routerLink="/add" class="btn btn-primary btn-sm ms-2">
+        + Add Book
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Main App Content -->
+<main class="container mb-5">
+  <router-outlet></router-outlet>
+</main>
+
+
